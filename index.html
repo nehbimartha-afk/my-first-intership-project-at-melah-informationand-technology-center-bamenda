@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numerical Methods Hub</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#f4f4f4;
+  --text:#111;
+  --card:#fff;
+  --accent:#2563eb;
+  --mobile-bg:red;
+  --tablet-bg:blue;
+}
+
+body.dark{
+  --bg:#0f172a;
+  --text:#e2e8f0;
+  --card:#1e293b;
+  --accent:#60a5fa;
+}
+
+body{
+  margin:0;
+  font-family:'Roboto', Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+/* HEADER */
+header{
+  background:var(--card);
+  padding:20px;
+  width:100%;
+  animation:fadeIn 1s ease;
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:25px;
+  background:var(--accent);
+  padding:15px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  padding:10px 15px;
+  border-radius:6px;
+  transition:0.2s;
+}
+nav a:hover{background:white; color:var(--accent);}
+.menu-icon{display:none;font-size:24px;color:white;cursor:pointer;position:absolute;right:20px;}
+.mobile-menu{display:none;flex-direction:column;background:var(--accent);width:100%;}
+.mobile-menu a{padding:15px;border-top:1px solid white;}
+
+/* SECTION */
+section{
+  padding:30px 20px;
+  max-width:900px;
+  width:100%;
+}
+
+/* CARDS WITH ANIMATION */
+.card{
+  background:var(--card);
+  padding:20px;
+  margin:20px 0;
+  border-radius:10px;
+  text-align:left;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 0.8s forwards;
+  animation-delay:0.2s;
+}
+
+/* Staggered animation for multiple cards */
+.card:nth-child(2){animation-delay:0.4s;}
+.card:nth-child(3){animation-delay:0.6s;}
+.card:nth-child(4){animation-delay:0.8s;}
+.card:nth-child(5){animation-delay:1s;}
+
+button{
+  padding:10px 20px;
+  background:var(--accent);
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.social{text-align:center; margin:30px 0;}
+.social a{margin:0 15px; font-size:26px; color:var(--text); transition:0.2s;}
+.social a:hover{color:var(--accent);}
+
+input, textarea{padding:8px; margin:5px 0; border-radius:5px; border:1px solid #ccc; width:80%; max-width:250px;}
+
+/* ANIMATION KEYFRAMES */
+@keyframes fadeUp{
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@media(max-width:768px){body:not(.dark){background:var(--tablet-bg);}}
+@media(max-width:600px){body:not(.dark){background:var(--mobile-bg);}
+nav{flex-direction:column; gap:10px;}
+.nav-links{display:none;}
+.menu-icon{display:block;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Numerical Methods Website</h1>
+  <button onclick="toggleMode()">🌙 Toggle Mode</button>
+</header>
+
+<nav>
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="formulas.html">Formulas</a>
+    <a href="examples.html">Examples</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="menu">
+  <a href="index.html">Home</a>
+  <a href="formulas.html">Formulas</a>
+  <a href="examples.html">Examples</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="card">
+  <h2>Welcome 👋</h2>
+  <p>Learn Numerical Methods easily with formulas, examples, and interactive calculators.</p>
+</section>
+
+<section class="card">
+  <h2>Interactive Calculator</h2>
+  <p>Try Bisection, Newton-Raphson, Simpson, or Euler methods directly on the page!</p>
+</section>
+
+<section class="card">
+  <h2>Example Problem</h2>
+  <p>Bisection Method: Solve x² - 4 = 0 → Root x = 2</p>
+</section>
+
+<div class="social card">
+  <a href="#"><i class="fab fa-facebook"></i></a>
+  <a href="#"><i class="fab fa-instagram"></i></a>
+  <a href="#"><i class="fab fa-github"></i></a>
+  <a href="#"><i class="fab fa-linkedin"></i></a>
+</div>
+
+<script>
+function toggleMode(){document.body.classList.toggle("dark");}
+function toggleMenu(){
+  let menu=document.getElementById("menu");
+  menu.style.display=menu.style.display==="flex"?"none":"flex";
+}
+</script>
+
+</body>
+</html>

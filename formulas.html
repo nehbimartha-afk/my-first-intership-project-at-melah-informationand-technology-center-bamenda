@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerical Methods Formulas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Numerical Methods Formulas</h1>
+
+<h2>1. Root-Finding Methods</h2>
+<ul>
+    <li><strong>Newton-Raphson Method:</strong> xₙ₊₁ = xₙ - f(xₙ)/f'(xₙ)</li>
+    <li><strong>Secant Method:</strong> xₙ₊₁ = xₙ - f(xₙ) * (xₙ - xₙ₋₁) / (f(xₙ) - f(xₙ₋₁))</li>
+    <li><strong>Bisection Method:</strong> c = (a + b)/2, choose the subinterval where f(a)f(c) < 0</li>
+    <li><strong>Fixed Point Iteration:</strong> xₙ₊₁ = g(xₙ)</li>
+</ul>
+
+<h2>2. Interpolation Methods</h2>
+<ul>
+    <li><strong>Newton’s Forward Interpolation:</strong> Pₙ(x) = f₀ + (u)Δf₀ + u(u-1)/2! Δ²f₀ + ...</li>
+    <li><strong>Newton’s Backward Interpolation:</strong> Pₙ(x) = fₙ + (u)Δfₙ + u(u+1)/2! Δ²fₙ + ...</li>
+    <li><strong>Lagrange Interpolation:</strong> P(x) = Σ [yᵢ * Π((x - xⱼ)/(xᵢ - xⱼ))], j ≠ i</li>
+</ul>
+
+<h2>3. Numerical Differentiation</h2>
+<ul>
+    <li><strong>Forward Difference:</strong> f'(x₀) ≈ (f(x₀+h) - f(x₀))/h</li>
+    <li><strong>Backward Difference:</strong> f'(x₀) ≈ (f(x₀) - f(x₀-h))/h</li>
+    <li><strong>Central Difference:</strong> f'(x₀) ≈ (f(x₀+h) - f(x₀-h))/(2h)</li>
+</ul>
+
+<h2>4. Numerical Integration</h2>
+<ul>
+    <li><strong>Trapezoidal Rule:</strong> ∫ₐᵇ f(x) dx ≈ (h/2)[f(a) + 2Σ f(xᵢ) + f(b)]</li>
+    <li><strong>Simpson’s 1/3 Rule:</strong> ∫ₐᵇ f(x) dx ≈ (h/3)[f(x₀) + 4Σ f(x_odd) + 2Σ f(x_even) + f(xₙ)]</li>
+    <li><strong>Simpson’s 3/8 Rule:</strong> ∫ₐᵇ f(x) dx ≈ (3h/8)[f(x₀) + 3Σ f(x₁, x₂, ...) + 2Σ f(x₃, x₆, ...) + f(xₙ)]</li>
+</ul>
+
+<h2>5. Numerical Solution of ODEs</h2>
+<ul>
+    <li><strong>Euler’s Method:</strong> yₙ₊₁ = yₙ + h f(xₙ, yₙ)</li>
+    <li><strong>Modified Euler (Heun’s) Method:</strong> yₙ₊₁ = yₙ + h/2 [f(xₙ, yₙ) + f(xₙ₊₁, yₙ + h f(xₙ, yₙ))]</li>
+    <li><strong>Runge-Kutta 4th Order:</strong> yₙ₊₁ = yₙ + (1/6)(k₁ + 2k₂ + 2k₃ + k₄), with k₁ = h f(xₙ, yₙ), k₂ = h f(xₙ + h/2, yₙ + k₁/2), etc.</li>
+</ul>
+
+<h2>6. Linear Systems</h2>
+<ul>
+    <li><strong>Gaussian Elimination:</strong> Transform system to upper triangular form, then back-substitute</li>
+    <li><strong>Gauss-Seidel Iteration:</strong> xᵢ^(k+1) = (bᵢ - Σ aᵢⱼ xⱼ^(k+1)) / aᵢᵢ</li>
+    <li><strong>Jacobi Iteration:</strong> xᵢ^(k+1) = (bᵢ - Σ aᵢⱼ xⱼ^(k)) / aᵢᵢ</li>
+</ul>
+
+<a href="index.html">Back Home</a>
+
+</body>
+</html>
